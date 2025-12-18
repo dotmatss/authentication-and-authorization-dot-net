@@ -56,7 +56,9 @@ namespace TodoApi.Controllers
             var claims = new[]
             {
             new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new Claim(ClaimTypes.Email, user.Email)
+            new Claim(ClaimTypes.Email, user.Email),
+            new Claim("uid", user.Id.ToString()),
+            new Claim("email", user.Email)
         };
 
             var key = new SymmetricSecurityKey(
